@@ -1,0 +1,14 @@
+[Unit]
+Description=Update Duolingo status every quarter hour
+Requires=duolingo-awtrix.service
+
+[Timer]
+# Run on boot (after 2 minutes)
+OnBootSec=2min
+# Run every hour
+OnUnitActiveSec=15min
+# If system was off, run missed timers on startup
+Persistent=true
+
+[Install]
+WantedBy=timers.target

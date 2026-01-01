@@ -1,0 +1,17 @@
+[Unit]
+Description=Update Duolingo status on Awtrix display
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Load environment variables
+EnvironmentFile=%h/projects/awtrix/.env
+# Run the script
+ExecStart=%h/projects/awtrix/venv/bin/python3 %h/projects/awtrix/duolingo_reviews.py
+# Log output
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
